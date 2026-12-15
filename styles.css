@@ -170,13 +170,6 @@ input[type="number"] {
   height: 24px;
 }
 
-.brand-title-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
 .brand-text h1 {
   margin: 0;
   font-size: 1.12rem;
@@ -185,29 +178,10 @@ input[type="number"] {
   line-height: 1.25;
 }
 
-.author-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--primary);
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
-}
-
-[data-theme="dark"] .author-badge {
-  color: #062522;
-  box-shadow: 0 2px 8px rgba(45, 212, 191, 0.22);
-}
-
 .brand-text p {
   margin: 2px 0 0;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.015em;
   color: var(--text-muted);
 }
 
@@ -1215,29 +1189,56 @@ input[type="number"] {
 
 /* 页脚 */
 .app-footer {
-  margin-top: 22px;
+  margin-top: 28px;
+  padding: 18px 10px 4px;
+  border-top: 1px solid var(--border);
   text-align: center;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
-  padding: 0 8px;
-}
-
-.footer-author {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: var(--primary-soft);
-  border: 1px solid var(--primary-border);
-  color: var(--primary);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
 }
 
 .app-footer p {
   margin: 0;
+}
+
+.footer-formula {
+  line-height: 1.6;
+}
+
+.footer-meta {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer-tagline {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+.footer-copyright {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+
+.author-link {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 1px;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.author-link:hover {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
 }
 
 /* ==========================================================================
