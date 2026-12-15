@@ -174,12 +174,12 @@
     return '50 mL 移液管 / 无菌量筒';
   }
 
-  /** 推荐混合容器 */
+  /** 推荐混合容器（各档均预留 ≥ 20% 冗余空间，避免吹打混匀时起泡溢出） */
   function suggestVessel(totalMl) {
-    if (totalMl <= 1.5) return '1.5 mL EP 管';
-    if (totalMl <= 2.0) return '2 mL EP 管 / 15 mL 离心管';
-    if (totalMl <= 13.5) return '15 mL 离心管';
-    if (totalMl <= 45) return '50 mL 离心管';
+    if (totalMl <= 1.2) return '1.5 mL EP 管';
+    if (totalMl <= 4.0) return '5 mL 离心管';
+    if (totalMl <= 12.0) return '15 mL 离心管';
+    if (totalMl <= 40.0) return '50 mL 离心管';
     return '无菌培养基瓶 / 多支 50 mL 管';
   }
 
