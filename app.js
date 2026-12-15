@@ -44,7 +44,10 @@
     cellsPresets: document.getElementById('cellsPresets'),
 
     advancedBrief: document.getElementById('advancedBrief'),
+    wellCountHint: document.getElementById('wellCountHint'),
     wellCount: document.getElementById('wellCount'),
+    btnWellMinus: document.getElementById('btnWellMinus'),
+    btnWellPlus: document.getElementById('btnWellPlus'),
     wellCountPresets: document.getElementById('wellCountPresets'),
     volumePerWell: document.getElementById('volumePerWell'),
     volumePresets: document.getElementById('volumePresets'),
@@ -264,15 +267,47 @@
       saveState();
     });
 
-    // 进阶参数：铺板孔数
+    // 铺板孔数（支持手输与步进器）
+    const applyWells = (nextVal) => {
+      const clamped = Math.max(1, Math.min(1000, Math.round(nextVal)));
+      state.wells = clamped;
+      els.wellCount.value = clamped;
+      updateChipActive(els.wellCountPresets, state.wells);
+      recalculateAndRender();
+      saveState();
+    };
+
     els.wellCount.addEventListener('input', () => {
       const val = Number(els.wellCount.value);
       if (val > 0) {
-        state.wells = Math.round(val);
+        state.wells = Math.min(1000, Math.round(val));
         updateChipActive(els.wellCountPresets, state.wells);
         recalculateAndRender();
         saveState();
       }
+    });
+
+    els.wellCount.addEventListener('blur', () => {
+      const val = Number(els.wellCount.value);
+      if (!Number.isFinite(val) || val < 1) {
+        applyWells(state.wells || Calc.PLATE_SPECS[state.plateType].defaultWells);
+      } else {
+        applyWells(val);
+      }
+    });
+
+    els.wellCount.addEventListener('focus', () => {
+      if (els.wellCount.value) {
+        setTimeout(() => els.wellCount.select(), 0);
+      }
+    });
+
+    els.btnWellMinus.addEventListener('click', () => {
+      applyWells((Number(state.wells) || 1) - 1);
+    });
+
+    els.btnWellPlus.addEventListener('click', () => {
+      applyWells((Number(state.wells) || 1) + 1);
     });
 
     // 进阶参数：单孔体积
@@ -365,7 +400,13 @@
       btn.type = 'button';
       btn.className = 'chip';
       btn.dataset.val = w;
-      btn.textContent = w === 60 && spec.id === 96 ? '60孔 (去边缘)' : `${w} 孔`;
+      if (w === 60 && spec.id === 96) {
+        btn.textContent = '60孔 (去边缘)';
+      } else if (w === spec.defaultWells) {
+        btn.textContent = `${w}孔 (整板)`;
+      } else {
+        btn.textContent = `${w} 孔`;
+      }
       btn.addEventListener('click', () => {
         state.wells = w;
         els.wellCount.value = w;
@@ -409,7 +450,16 @@
 
   function recalculateAndRender() {
     // 更新辅助提示
-    els.advancedBrief.textContent = `${state.wells}孔 · ${Calc.formatVolume(state.volumePerWellMl)} · +${state.overagePercent}%余量`;
+    const spec = Calc.PLATE_SPECS[state.plateType];
+    const netVolMl = state.wells * state.volumePerWellMl;
+    const plateRatioText =
+      state.wells === spec.defaultWells
+        ? `整板 ${state.wells} 孔`
+        : state.wells < spec.defaultWells
+          ? `${state.wells}/${spec.defaultWells} 孔`
+          : `${state.wells} 孔`;
+    els.wellCountHint.textContent = `${plateRatioText} · 净 ${Calc.formatVolume(netVolMl)}`;
+    els.advancedBrief.textContent = `${Calc.formatVolume(state.volumePerWellMl)}/孔 · +${state.overagePercent}%余量`;
     const cellsNum = Number(state.cellsPerWell);
     if (cellsNum > 0) {
       const wanHint = cellsNum >= 10000 ? ` (${Calc.roundTo(cellsNum / 10000, 2)}万)` : '';

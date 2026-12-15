@@ -54,11 +54,12 @@
     <main class="workspace">
       <!-- 左侧输入面板 -->
       <section class="panel input-panel" aria-label="实验参数输入">
-        <!-- 1. 孔板规格选择 -->
+        <!-- 1. 孔板规格与铺板孔数 -->
         <div class="card">
           <div class="card-header">
             <span class="step-badge">1</span>
-            <h2>选择孔板规格</h2>
+            <h2>选择孔板与铺板孔数</h2>
+            <span class="header-hint" id="wellCountHint">96 孔 · 净 9.6 mL</span>
           </div>
 
           <div class="plate-grid" role="radiogroup" aria-label="孔板类型">
@@ -107,6 +108,33 @@
                 <small>100 µL / 孔</small>
               </div>
             </button>
+          </div>
+
+          <!-- 铺板孔数选择（首屏直接可见，无需铺满整板） -->
+          <div class="well-count-panel">
+            <div class="well-count-row">
+              <label class="well-count-label" for="wellCount">
+                需要铺几个孔
+                <small>可按实际实验自由增减</small>
+              </label>
+              <div class="stepper-control">
+                <button type="button" id="btnWellMinus" class="stepper-btn" aria-label="减少1孔">−</button>
+                <div class="stepper-input-box">
+                  <input
+                    id="wellCount"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="1000"
+                    step="1"
+                    autocomplete="off"
+                  />
+                  <span>孔</span>
+                </div>
+                <button type="button" id="btnWellPlus" class="stepper-btn" aria-label="增加1孔">+</button>
+              </div>
+            </div>
+            <div class="chip-group mini" id="wellCountPresets" role="group" aria-label="常用铺板孔数"></div>
           </div>
         </div>
 
@@ -227,19 +255,10 @@
               </svg>
               <span>更多参数设置</span>
             </div>
-            <span class="advanced-brief" id="advancedBrief">96孔 · 100µL · +10%余量</span>
+            <span class="advanced-brief" id="advancedBrief">100 µL/孔 · +10%余量</span>
           </summary>
 
           <div class="advanced-body">
-            <!-- 铺板孔数 -->
-            <div class="field-row">
-              <label for="wellCount">铺板孔数（孔）</label>
-              <div class="field-control-stack">
-                <input id="wellCount" type="number" inputmode="numeric" min="1" max="1000" step="1" />
-                <div class="chip-group mini" id="wellCountPresets"></div>
-              </div>
-            </div>
-
             <!-- 单孔培养基体积 -->
             <div class="field-row">
               <label for="volumePerWell">每孔铺板体积（mL）</label>

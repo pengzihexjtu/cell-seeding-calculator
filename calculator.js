@@ -20,7 +20,7 @@
       defaultVolumeMl: 2.0,
       maxSafeVolumeMl: 3.0,
       defaultCellsPerWell: 200000,
-      wellPresets: [2, 3, 6, 12],
+      wellPresets: [1, 2, 3, 4, 6],
       volumePresetsMl: [1.5, 2.0, 2.5, 3.0],
       cellsPresets: [
         { label: '500', value: 500 },
@@ -38,7 +38,7 @@
       defaultVolumeMl: 1.0,
       maxSafeVolumeMl: 2.0,
       defaultCellsPerWell: 100000,
-      wellPresets: [4, 6, 12, 24],
+      wellPresets: [3, 4, 6, 8, 12],
       volumePresetsMl: [0.8, 1.0, 1.5, 2.0],
       cellsPresets: [
         { label: '5×10⁴', value: 50000 },
@@ -54,7 +54,7 @@
       defaultVolumeMl: 0.5,
       maxSafeVolumeMl: 1.0,
       defaultCellsPerWell: 50000,
-      wellPresets: [6, 12, 24, 48],
+      wellPresets: [6, 8, 12, 16, 24],
       volumePresetsMl: [0.4, 0.5, 0.75, 1.0],
       cellsPresets: [
         { label: '2×10⁴', value: 20000 },
@@ -70,7 +70,7 @@
       defaultVolumeMl: 0.1,
       maxSafeVolumeMl: 0.2,
       defaultCellsPerWell: 5000,
-      wellPresets: [24, 48, 60, 96],
+      wellPresets: [12, 24, 48, 60, 96],
       volumePresetsMl: [0.1, 0.15, 0.2],
       cellsPresets: [
         { label: '1000', value: 1000 },
