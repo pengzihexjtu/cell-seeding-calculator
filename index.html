@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f8fb" />
+  <meta name="description" content="细胞计数与铺板最佳稀释方案计算器，支持6/12/24/96孔板，自动优化一步法或梯度稀释步骤。" />
+  <title>细胞铺板稀释计算器 · XJTU-PZH</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="24" height="24" rx="7" stroke="currentColor" stroke-width="2" />
+            <line x1="14" y1="2" x2="14" y2="26" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45" />
+            <line x1="2" y1="14" x2="26" y2="14" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45" />
+            <circle cx="8" cy="8" r="2.2" fill="currentColor" />
+            <circle cx="20" cy="8" r="2.2" fill="currentColor" />
+            <circle cx="8" cy="20" r="2.2" fill="currentColor" />
+            <circle cx="20" cy="20" r="2.2" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>细胞铺板助手</h1>
+            <span class="author-badge">制作：XJTU-PZH</span>
+          </div>
+          <p>血球计数板 · 智能最佳稀释方案</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btnReset" class="icon-btn" title="清空计数" aria-label="清空当前计数">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>重置</span>
+        </button>
+        <button type="button" id="btnTheme" class="icon-btn icon-only" title="切换深色/浅色主题" aria-label="切换主题">
+          <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主工作区：桌面双栏，移动端单栏 -->
+    <main class="workspace">
+      <!-- 左侧输入面板 -->
+      <section class="panel input-panel" aria-label="实验参数输入">
+        <!-- 1. 孔板规格选择 -->
+        <div class="card">
+          <div class="card-header">
+            <span class="step-badge">1</span>
+            <h2>选择孔板规格</h2>
+          </div>
+
+          <div class="plate-grid" role="radiogroup" aria-label="孔板类型">
+            <button type="button" class="plate-option" data-plate="6" role="radio" aria-checked="false">
+              <div class="plate-visual plate-6" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+              </div>
+              <div class="plate-meta">
+                <strong>6 孔板</strong>
+                <small>2 mL / 孔</small>
+              </div>
+            </button>
+
+            <button type="button" class="plate-option" data-plate="12" role="radio" aria-checked="false">
+              <div class="plate-visual plate-12" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="plate-meta">
+                <strong>12 孔板</strong>
+                <small>1 mL / 孔</small>
+              </div>
+            </button>
+
+            <button type="button" class="plate-option" data-plate="24" role="radio" aria-checked="false">
+              <div class="plate-visual plate-24" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="plate-meta">
+                <strong>24 孔板</strong>
+                <small>0.5 mL / 孔</small>
+              </div>
+            </button>
+
+            <button type="button" class="plate-option active" data-plate="96" role="radio" aria-checked="true">
+              <div class="plate-visual plate-96" aria-hidden="true">
+                <i></i>
+              </div>
+              <div class="plate-meta">
+                <strong>96 孔板</strong>
+                <small>100 µL / 孔</small>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. 计数板四个角输入 -->
+        <div class="card">
+          <div class="card-header">
+            <span class="step-badge">2</span>
+            <h2>计数板四角细胞数</h2>
+            <span class="header-hint" id="countSummaryBadge">待输入</span>
+          </div>
+
+          <div class="hemocytometer-box">
+            <div class="hemo-grid">
+              <label class="hemo-cell" for="quad1">
+                <span class="corner-label">左上角 (TL)</span>
+                <input
+                  id="quad1"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                  autocomplete="off"
+                  data-quad="0"
+                />
+              </label>
+
+              <label class="hemo-cell" for="quad2">
+                <span class="corner-label">右上角 (TR)</span>
+                <input
+                  id="quad2"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                  autocomplete="off"
+                  data-quad="1"
+                />
+              </label>
+
+              <label class="hemo-cell" for="quad3">
+                <span class="corner-label">左下角 (BL)</span>
+                <input
+                  id="quad3"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                  autocomplete="off"
+                  data-quad="2"
+                />
+              </label>
+
+              <label class="hemo-cell" for="quad4">
+                <span class="corner-label">右下角 (BR)</span>
+                <input
+                  id="quad4"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                  autocomplete="off"
+                  data-quad="3"
+                />
+              </label>
+            </div>
+            <div class="hemo-center-mark" aria-hidden="true">×10⁴</div>
+          </div>
+
+          <!-- 计数稀释倍数快捷条（如台盼蓝1:1染色） -->
+          <div class="inline-setting-row">
+            <span class="inline-label">计数前预稀释</span>
+            <div class="chip-group" id="countDilutionChips" role="group" aria-label="计数预稀释倍数">
+              <button type="button" class="chip active" data-val="1">1× 未稀释</button>
+              <button type="button" class="chip" data-val="2">2× 台盼蓝1:1</button>
+              <button type="button" class="chip" data-val="5">5×</button>
+              <button type="button" class="chip" data-val="10">10×</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 每孔目标细胞数 -->
+        <div class="card">
+          <div class="card-header">
+            <span class="step-badge">3</span>
+            <h2>每孔目标细胞数</h2>
+            <span class="header-hint" id="targetReadableHint"></span>
+          </div>
+
+          <div class="target-input-wrap">
+            <input
+              id="cellsPerWell"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="any"
+              placeholder="例如 5000"
+              autocomplete="off"
+            />
+            <span class="input-unit">cells / 孔</span>
+          </div>
+
+          <div class="presets-block">
+            <span class="presets-label" id="presetsLabel">96孔板常用：</span>
+            <div class="chip-group" id="cellsPresets"></div>
+          </div>
+        </div>
+
+        <!-- 4. 进阶参数（可折叠，默认提供最优参数） -->
+        <details class="card advanced-card" id="advancedDetails">
+          <summary class="advanced-summary">
+            <div class="advanced-title-wrap">
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+              <span>更多参数设置</span>
+            </div>
+            <span class="advanced-brief" id="advancedBrief">96孔 · 100µL · +10%余量</span>
+          </summary>
+
+          <div class="advanced-body">
+            <!-- 铺板孔数 -->
+            <div class="field-row">
+              <label for="wellCount">铺板孔数（孔）</label>
+              <div class="field-control-stack">
+                <input id="wellCount" type="number" inputmode="numeric" min="1" max="1000" step="1" />
+                <div class="chip-group mini" id="wellCountPresets"></div>
+              </div>
+            </div>
+
+            <!-- 单孔培养基体积 -->
+            <div class="field-row">
+              <label for="volumePerWell">每孔铺板体积（mL）</label>
+              <div class="field-control-stack">
+                <input id="volumePerWell" type="number" inputmode="decimal" min="0.01" max="10" step="0.05" />
+                <div class="chip-group mini" id="volumePresets"></div>
+              </div>
+            </div>
+
+            <!-- 移液损耗余量 -->
+            <div class="field-row">
+              <label>移液损耗余量</label>
+              <div class="chip-group" id="overageChips">
+                <button type="button" class="chip" data-val="0">0%</button>
+                <button type="button" class="chip active" data-val="10">+10% (推荐)</button>
+                <button type="button" class="chip" data-val="15">+15%</button>
+                <button type="button" class="chip" data-val="20">+20%</button>
+              </div>
+            </div>
+
+            <!-- 自定义计数稀释倍数 -->
+            <div class="field-row">
+              <label for="customCountDilution">自定义计数稀释倍数</label>
+              <input id="customCountDilution" type="number" inputmode="decimal" min="1" step="0.5" value="1" />
+            </div>
+
+            <!-- 现有原液体积（选填） -->
+            <div class="field-row">
+              <label for="stockVolume">现有原液体积（mL，选填）</label>
+              <input
+                id="stockVolume"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.1"
+                placeholder="留空默认细胞充足"
+              />
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 右侧实时结果面板 -->
+      <section class="panel result-panel" id="resultSection" aria-label="最佳稀释方案结果" aria-live="polite">
+        <!-- 空状态 -->
+        <div class="card empty-state" id="emptyState">
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="48" height="48" rx="12" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="24" cy="24" r="4" fill="currentColor" opacity="0.35" />
+              <circle cx="40" cy="24" r="4" fill="currentColor" opacity="0.35" />
+              <circle cx="24" cy="40" r="4" fill="currentColor" opacity="0.35" />
+              <circle cx="40" cy="40" r="4" fill="currentColor" opacity="0.35" />
+            </svg>
+          </div>
+          <h3>输入四个角细胞数，自动生成最佳稀释方案</h3>
+          <p>程序将自动计算原液细胞密度，并根据移液精度判断采用<strong>一步稀释</strong>、<strong>多步梯度稀释</strong>或<strong>离心浓缩</strong>方案。</p>
+          <button type="button" id="btnLoadDemo" class="btn-secondary">填入示例数据体验</button>
+        </div>
+
+        <!-- 实时计算结果容器 -->
+        <div id="resultContent" class="result-stack hidden">
+          <!-- 核心浓度指标卡 -->
+          <div class="card metrics-card">
+            <div class="metrics-grid">
+              <div class="metric-item primary">
+                <span class="metric-label">原液细胞密度</span>
+                <strong class="metric-value" id="metricStockConc">--</strong>
+                <span class="metric-sub" id="metricStockSub">cells/mL</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">目标工作液密度</span>
+                <strong class="metric-value" id="metricTargetConc">--</strong>
+                <span class="metric-sub" id="metricDilutionFactor">稀释倍数 --</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">总需配制体积</span>
+                <strong class="metric-value" id="metricTotalVol">--</strong>
+                <span class="metric-sub" id="metricTotalVolSub">含 10% 余量</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">总需细胞数</span>
+                <strong class="metric-value" id="metricTotalCells">--</strong>
+                <span class="metric-sub" id="metricPlateSummary">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 警告与实验质控提示 -->
+          <div id="alertsContainer" class="alerts-stack hidden"></div>
+
+          <!-- 最佳稀释操作方案卡片 -->
+          <div class="card protocol-card">
+            <div class="protocol-header">
+              <div class="protocol-title-group">
+                <span class="strategy-pill" id="strategyBadge">推荐方案</span>
+                <h2 id="protocolTitle">一步直接稀释</h2>
+              </div>
+              <button type="button" id="btnCopyProtocol" class="btn-copy" aria-label="复制稀释方案">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <span id="copyBtnText">复制方案</span>
+              </button>
+            </div>
+
+            <p class="protocol-reason" id="protocolReason"></p>
+
+            <!-- 分步 SOP 列表 -->
+            <ol class="step-list" id="protocolSteps"></ol>
+
+            <!-- 备选对比说明（如为何不选一步法 / 一步法参考数据） -->
+            <div class="alt-note hidden" id="alternativeNote"></div>
+          </div>
+
+          <!-- 试剂耗材总览 -->
+          <div class="card summary-card">
+            <h3 class="summary-heading">配制消耗总览</h3>
+            <div class="summary-rows" id="consumableSummary"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 移动端吸底快速查看条（输入时提示密度与一键跳转方案） -->
+    <div class="mobile-sticky-bar hidden" id="mobileStickyBar">
+      <div class="sticky-info">
+        <span class="sticky-label" id="stickyStrategy">最佳方案已生成</span>
+        <strong class="sticky-value" id="stickyHeadline">--</strong>
+      </div>
+      <button type="button" id="btnJumpResult" class="btn-jump">查看步骤 ↓</button>
+    </div>
+
+    <!-- 底部注释 -->
+    <footer class="app-footer">
+      <div class="footer-author">制作：XJTU-PZH</div>
+      <p>计算基准：标准 Neubauer 血球计数板（单大格 0.1 mm³ = 10⁻⁴ mL），公式 C = 四角均值 × 10⁴ × 预稀释倍数。</p>
+    </footer>
+  </div>
+
+  <script src="calculator.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
